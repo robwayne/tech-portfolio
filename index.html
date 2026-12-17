@@ -9,17 +9,18 @@
 <title>Robert Gordon — Full-Stack &amp; Growth Engineer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#f7f7f5; --surface:#ffffff; --ink:#16181d; --muted:#5b6068; --faint:#8a8f98;
-    --line:#e3e3de; --accent:#b91c1c; --accent-ink:#991b1b; --accent-soft:#fdf0f0;
-    --radius:14px;
+    --bg:#f5f7fa; --surface:#ffffff; --raised:#eceff4; --ink:#111827; --secondary:#4b5565; --muted:#6b7487;
+    --line:rgba(17,24,39,.08); --line-strong:rgba(17,24,39,.16);
+    --accent:#2456c8; --accent-ink:#1d47a8; --accent-soft:#e3eafb; --on-accent:#ffffff;
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#101114; --surface:#17191e; --ink:#f2f2ef; --muted:#a7abb3; --faint:#7c818a;
-      --line:#2a2d33; --accent:#f87171; --accent-ink:#fca5a5; --accent-soft:#2a1a1a;
+      --bg:#0b0d14; --surface:#11141c; --raised:#1a1e28; --ink:#eef0f5; --secondary:#a3a9b8; --muted:#7a8296;
+      --line:rgba(238,240,245,.08); --line-strong:rgba(238,240,245,.16);
+      --accent:#7ea2f0; --accent-ink:#93b1f4; --accent-soft:#182238; --on-accent:#0b1020;
     }
   }
   *{box-sizing:border-box}
@@ -27,115 +28,155 @@
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
   body{
     margin:0; background:var(--bg); color:var(--ink);
-    font-family:"Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased;
+    font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased;
     padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
   }
-  a{color:var(--accent-ink); text-decoration-color:color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset:3px}
-  a:hover{text-decoration-color:var(--accent)}
-  .wrap{max-width:920px; margin:0 auto; padding:0 22px}
+  ::selection{background:var(--accent-soft)}
+  a{color:var(--ink); text-decoration-color:var(--line-strong); text-underline-offset:3px; transition:color 150ms cubic-bezier(.22,1,.36,1), text-decoration-color 150ms cubic-bezier(.22,1,.36,1)}
+  a:hover{color:var(--accent-ink); text-decoration-color:var(--accent)}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+  .wrap{max-width:920px; margin:0 auto; padding:0 24px}
+  @media (max-width:640px){ .wrap{padding:0 20px} }
   .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
 
+  /* ---------- top nav ---------- */
   nav{
     position:sticky; top:0; z-index:10;
-    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    background:color-mix(in srgb, var(--bg) 90%, transparent);
     backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
     border-bottom:1px solid var(--line);
   }
-  nav .wrap{display:flex; align-items:center; gap:2px 6px; flex-wrap:wrap; padding-top:6px; padding-bottom:6px}
+  nav .wrap{display:flex; align-items:center; gap:4px; padding-top:8px; padding-bottom:8px}
   nav a{
-    color:var(--muted); text-decoration:none; font-size:13.5px; font-weight:600;
-    padding:8px 10px; border-radius:999px; white-space:nowrap; min-height:36px;
+    color:var(--secondary); text-decoration:none; font-size:14px; font-weight:500;
+    padding:8px 10px; border-radius:8px; white-space:nowrap; min-height:36px;
     display:inline-flex; align-items:center;
+    transition:color 150ms cubic-bezier(.22,1,.36,1), background-color 150ms cubic-bezier(.22,1,.36,1);
   }
-  nav a:hover{color:var(--ink); background:var(--surface)}
-  nav .brand{color:var(--ink); font-weight:800; letter-spacing:-.01em; padding-left:0}
+  nav a:hover{color:var(--ink); background:var(--raised)}
+  nav .brand{color:var(--ink); font-size:16px; font-weight:600; padding-left:0; margin-right:8px}
   nav .brand:hover{background:transparent}
-  @media (max-width:760px){ nav{position:static} section,footer{scroll-margin-top:12px} }
-
-  header{padding:64px 0 8px}
-  .role{font-size:15px; font-weight:700; color:var(--accent-ink); margin:0 0 10px}
-  h1{font-size:clamp(40px,8vw,68px); line-height:1.02; letter-spacing:-.03em; font-weight:800; margin:0 0 18px}
-  .lede{font-size:clamp(18px,2.6vw,21px); line-height:1.55; color:var(--muted); max-width:44em; margin:0 0 26px}
-  .lede strong{color:var(--ink); font-weight:700}
-  .contact-line{display:flex; flex-wrap:wrap; gap:8px 22px; font-size:15px; color:var(--muted); margin-bottom:40px}
-  .contact-line a{font-weight:600; padding:4px 0; min-height:32px; display:inline-flex; align-items:center}
-  .stats{
-    display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line);
-    border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; margin-bottom:8px;
+  @media (max-width:760px){
+    nav .wrap{overflow-x:auto; scrollbar-width:none}
+    nav .wrap::-webkit-scrollbar{display:none}
   }
-  .stat{background:var(--surface); padding:20px 22px}
-  .stat b{display:block; font-size:26px; letter-spacing:-.02em; line-height:1.15}
-  .stat span{font-size:14px; color:var(--muted); line-height:1.45; display:block; margin-top:4px}
-  @media (max-width:640px){ .stats{grid-template-columns:1fr} .stat{padding:16px 20px} header{padding-top:40px} }
 
-  section{padding:52px 0 6px; scroll-margin-top:64px}
-  .sec-head{display:flex; align-items:baseline; gap:14px; border-top:2px solid var(--ink); padding-top:18px; margin-bottom:22px; flex-wrap:wrap}
-  .sec-num{font-family:"IBM Plex Mono",monospace; font-size:13px; color:var(--accent-ink); font-weight:500}
-  h2{font-size:clamp(25px,4.5vw,34px); letter-spacing:-.02em; line-height:1.15; margin:0; font-weight:800}
-  p{margin:0 0 14px; max-width:46em}
-  .muted{color:var(--muted)}
-  ul{margin:0 0 16px; padding-left:1.15em; max-width:46em}
+  /* ---------- hero ---------- */
+  header{padding:64px 0 8px; animation:rise 400ms cubic-bezier(.22,1,.36,1) both}
+  @keyframes rise{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+  @media (prefers-reduced-motion: reduce){ header{animation:none} }
+  .role{font-size:15px; font-weight:600; color:var(--secondary); margin:0 0 12px; display:flex; align-items:center; gap:12px}
+  .role::before{content:""; width:24px; height:2px; background:var(--accent); flex:0 0 auto}
+  h1{font-size:clamp(40px,7vw,64px); line-height:1.04; letter-spacing:-.02em; font-weight:500; margin:0 0 16px}
+  .lede{font-size:20px; line-height:1.55; color:var(--secondary); max-width:44em; margin:0 0 24px}
+  .lede strong{color:var(--ink); font-weight:600}
+  .actions{display:flex; flex-wrap:wrap; gap:12px; margin:0 0 24px}
+  .btn{
+    display:inline-flex; align-items:center; min-height:44px; padding:12px 20px;
+    border-radius:10px; font-size:15px; font-weight:600; text-decoration:none;
+    transition:background-color 150ms cubic-bezier(.22,1,.36,1), border-color 150ms cubic-bezier(.22,1,.36,1), color 150ms cubic-bezier(.22,1,.36,1), transform 150ms cubic-bezier(.22,1,.36,1);
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--accent); color:var(--on-accent); border:1px solid var(--accent)}
+  .btn-primary:hover{color:var(--on-accent); background:color-mix(in srgb, var(--accent) 88%, var(--ink))}
+  .btn-secondary{background:var(--surface); color:var(--ink); border:1px solid var(--line-strong)}
+  .btn-secondary:hover{color:var(--ink); border-color:var(--accent)}
+  .contact-line{display:flex; flex-wrap:wrap; gap:8px 24px; font-size:15px; color:var(--secondary); margin-bottom:40px}
+  .contact-line a{font-weight:500; padding:4px 0; min-height:32px; display:inline-flex; align-items:center}
+  .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:8px}
+  .stat{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:20px 24px}
+  .stat b{display:block; font-size:28px; font-weight:500; letter-spacing:-.01em; line-height:1.1; font-variant-numeric:tabular-nums}
+  .stat span{font-size:14px; color:var(--secondary); line-height:1.5; display:block; margin-top:4px}
+  @media (max-width:640px){ .stats{grid-template-columns:1fr; gap:12px} header{padding-top:48px} .lede{font-size:18px} }
+
+  /* ---------- sections ---------- */
+  section{padding:64px 0 8px; scroll-margin-top:76px}
+  .sec-head{display:flex; align-items:baseline; gap:12px; border-top:1px solid var(--line-strong); padding-top:16px; margin-bottom:24px; flex-wrap:wrap}
+  .sec-num{font-family:"IBM Plex Mono",monospace; font-size:13px; color:var(--accent-ink); font-weight:500; font-variant-numeric:tabular-nums}
+  h2{font-size:clamp(24px,4vw,32px); letter-spacing:-.01em; line-height:1.15; margin:0; font-weight:500}
+  p{margin:0 0 16px; max-width:46em}
+  .muted{color:var(--secondary)}
+  ul{margin:0 0 16px; padding-left:20px; max-width:46em}
   li{margin-bottom:8px}
-  li::marker{color:var(--accent)}
+  li::marker{color:var(--muted)}
 
-  .project{
-    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
-    padding:24px 26px; margin-bottom:14px;
-  }
-  .project h3{font-size:20px; letter-spacing:-.01em; margin:0 0 4px; font-weight:700}
-  .project .meta{font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--accent-ink); margin:0 0 12px}
-  .project p{font-size:16px; margin-bottom:10px}
-  .project ul{font-size:15.5px; margin-bottom:4px}
-  .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:14px}
-  .tag{
-    font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--muted);
-    border:1px solid var(--line); border-radius:999px; padding:4px 10px; background:var(--bg);
+  /* ---------- projects ---------- */
+  .project{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:24px; margin-bottom:16px}
+  .project.lead{border-color:var(--line-strong)}
+  .project h3{font-size:20px; letter-spacing:-.01em; margin:0 0 4px; font-weight:600}
+  .project .meta{font-family:"IBM Plex Mono",monospace; font-size:13px; color:var(--muted); margin:0 0 12px}
+  .project p{font-size:16px; margin-bottom:12px}
+  .project ul{font-size:15px; margin-bottom:4px}
+  .tags{margin-top:16px; font-family:"IBM Plex Mono",monospace; font-size:13px; color:var(--muted); line-height:1.7}
+  .tag + .tag::before{content:" · "}
+
+  /* ---------- pipeline diagram ---------- */
+  .flow{display:flex; gap:12px; align-items:stretch; margin:20px 0 16px}
+  .node{flex:1; background:var(--raised); border:1px solid var(--line); border-radius:12px; padding:16px}
+  .node .n-label{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--muted); margin:0 0 6px}
+  .node .n-title{font-size:15px; font-weight:600; margin:0 0 4px}
+  .node .n-sub{font-size:13px; color:var(--secondary); margin:0; line-height:1.5}
+  .node.hot{background:var(--surface); border-color:var(--accent)}
+  .node.hot .n-label{color:var(--accent-ink)}
+  .arrow{display:flex; align-items:center; justify-content:center; font-family:"IBM Plex Mono",monospace; color:var(--muted); font-size:16px}
+  .arrow span{display:block}
+  .log{border-left:2px solid var(--line-strong); padding:4px 0 4px 16px; margin:0 0 20px}
+  .log p{font-family:"IBM Plex Mono",monospace; font-size:13px; color:var(--secondary); margin:0 0 4px; line-height:1.6}
+  .log p:last-child{margin-bottom:0}
+  @media (max-width:700px){
+    .flow{flex-direction:column}
+    .arrow span{transform:rotate(90deg)}
   }
 
   .sample{
     display:block; text-decoration:none; color:var(--ink);
-    background:var(--accent-soft); border:1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
-    border-radius:var(--radius); padding:24px 26px; margin-top:22px;
+    background:var(--raised); border:1px solid var(--line);
+    border-radius:16px; padding:24px; margin-top:24px;
+    transition:border-color 150ms cubic-bezier(.22,1,.36,1);
   }
-  .sample h3{margin:0 0 6px; font-size:19px; letter-spacing:-.01em}
-  .sample p{margin:0; font-size:15.5px; color:var(--muted)}
-  .sample .go{color:var(--accent-ink); font-weight:700; white-space:nowrap}
+  .sample:hover{border-color:var(--accent); color:var(--ink)}
+  .sample h3{margin:0 0 8px; font-size:18px; letter-spacing:-.01em; font-weight:600}
+  .sample p{margin:0; font-size:15px; color:var(--secondary)}
+  .sample .go{color:var(--accent-ink); font-weight:600; white-space:nowrap}
 
-  .angle{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  /* ---------- growth angle ---------- */
+  .angle{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:20px}
   @media (max-width:700px){ .angle{grid-template-columns:1fr} }
-  .angle .card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px}
-  .angle h3{margin:0 0 10px; font-size:17px; letter-spacing:-.01em}
-  .angle ul{font-size:15.5px; margin-bottom:0}
+  .angle .card{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:24px}
+  .angle h3{margin:0 0 12px; font-size:17px; letter-spacing:-.01em; font-weight:600}
+  .angle ul{font-size:15px; margin-bottom:0}
 
-  .stack-group{margin-bottom:20px}
-  .stack-group h3{margin:0 0 10px; font-size:15px; font-weight:700; color:var(--muted)}
-  .chips{display:flex; flex-wrap:wrap; gap:6px}
-  .chip{
-    font-size:14px; font-weight:600; background:var(--surface);
-    border:1px solid var(--line); border-radius:999px; padding:6px 13px;
-  }
+  /* ---------- stack as spec rows ---------- */
+  .stack-group{display:grid; grid-template-columns:168px 1fr; gap:8px 24px; padding:16px 0; border-top:1px solid var(--line)}
+  .stack-group:last-child{border-bottom:1px solid var(--line)}
+  .stack-group h3{margin:0; font-family:"IBM Plex Mono",monospace; font-size:13px; font-weight:500; color:var(--muted); padding-top:2px}
+  .chips{font-size:15px; line-height:1.7}
+  .chip + .chip::before{content:" · "; color:var(--muted)}
+  @media (max-width:700px){ .stack-group{grid-template-columns:1fr; gap:6px} }
 
+  /* ---------- timeline ---------- */
   .timeline{list-style:none; padding:0; margin:0; max-width:none}
-  .timeline li{display:flex; gap:18px; padding:16px 0; margin:0; border-bottom:1px solid var(--line); align-items:baseline; flex-wrap:wrap}
+  .timeline li{display:flex; gap:20px; padding:16px 0; margin:0; border-bottom:1px solid var(--line); align-items:baseline; flex-wrap:wrap}
   .timeline li:last-child{border-bottom:none}
-  .timeline .when{font-family:"IBM Plex Mono",monospace; font-size:13px; color:var(--faint); flex:0 0 150px}
+  .timeline .when{font-family:"IBM Plex Mono",monospace; font-size:13px; color:var(--muted); flex:0 0 168px; font-variant-numeric:tabular-nums}
   .timeline .what{flex:1 1 280px; font-size:16px}
-  .timeline .what b{font-weight:700}
-  .timeline .what span{color:var(--muted)}
+  .timeline .what b{font-weight:600}
+  .timeline .what span{color:var(--secondary)}
   @media (max-width:640px){ .timeline .when{flex-basis:100%} }
 
-  footer{padding:56px 0 64px; scroll-margin-top:64px}
-  .foot-box{border-top:2px solid var(--ink); padding-top:26px}
+  /* ---------- footer ---------- */
+  footer{padding:64px 0 64px; scroll-margin-top:76px}
+  .foot-box{border-top:1px solid var(--line-strong); padding-top:24px}
   .foot-box h2{margin-bottom:12px}
-  .foot-links{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px}
-  .foot-links a{
-    display:inline-flex; align-items:center; min-height:44px; padding:10px 18px;
-    border:1px solid var(--line); border-radius:999px; background:var(--surface);
-    color:var(--ink); text-decoration:none; font-weight:700; font-size:15px;
+  .foot-links{display:flex; flex-wrap:wrap; gap:12px; margin-top:20px}
+  .fine{font-size:13px; color:var(--muted); margin-top:24px}
+
+  @media print{
+    nav{display:none}
+    body{background:#fff; color:#000; font-size:11.5pt}
+    section{padding-top:28px}
   }
-  .foot-links a:hover{border-color:var(--accent); color:var(--accent-ink)}
-  .fine{font-size:13.5px; color:var(--faint); margin-top:28px}
 </style>
 </head>
 <body>
@@ -144,7 +185,7 @@
   <div class="wrap">
     <a class="brand" href="#top">Robert Gordon</a>
     <a href="#projects">Projects</a>
-    <a href="#growth">Growth engineering</a>
+    <a href="#growth">Growth</a>
     <a href="#stack">Stack</a>
     <a href="#experience">Experience</a>
     <a href="#contact">Contact</a>
@@ -153,28 +194,56 @@
 
 <div class="wrap" id="top">
   <header>
-    <p class="role">Full-Stack &amp; Growth Engineer · Tel Aviv — worldwide remote</p>
+    <p class="role">Full-stack and growth engineer &middot; Tel Aviv &mdash; worldwide remote</p>
     <h1>Robert Gordon</h1>
     <p class="lede">Full-stack engineer who also works in performance marketing. Formerly at <strong>General Motors&rsquo; Self Driving Division</strong>; now building <strong>Meta Conversions API infrastructure</strong> for ecommerce stores and custom apps at AR Systems, alongside creative strategy work at Lucyd. I ship production TypeScript across the stack — and understand the ad platforms, tracking, and funnels the code serves.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="mailto:robwaynegordon@gmail.com">Email me</a>
+      <a class="btn btn-secondary" href="#projects">See projects</a>
+    </div>
     <div class="contact-line">
       <a href="mailto:robwaynegordon@gmail.com">robwaynegordon@gmail.com</a>
       <a href="https://www.linkedin.com/in/robert-wayne-gordon-jr" target="_blank" rel="noopener">linkedin.com/in/robert-wayne-gordon-jr</a>
       <a href="https://github.com/robwayne" target="_blank" rel="noopener">github.com/robwayne</a>
     </div>
     <div class="stats">
-      <div class="stat"><b>GM Self Driving</b><span>Full Stack Engineer, General Motors Self Driving Division, 2021–2024</span></div>
-      <div class="stat"><b>NYU</b><span>BS, Computer Science and Math, 2016–2021</span></div>
-      <div class="stat"><b>Meta CAPI</b><span>Conversions API infrastructure in production for Shopify &amp; WooCommerce stores</span></div>
+      <div class="stat"><b>1.5x</b><span>faster in-house development from the GM vehicle-flashing web app, used by 3 teams (~16 engineers)</span></div>
+      <div class="stat"><b>~145k</b><span>events a day through the Meta CAPI proxy in production for Shopify stores</span></div>
+      <div class="stat"><b>12</b><span>Lucyd brands on Meta and TikTok &mdash; 6 new concepts a week, briefed from performance data</span></div>
     </div>
   </header>
 
   <section id="projects">
     <div class="sec-head"><span class="sec-num">01</span><h2>Selected projects</h2></div>
 
-    <article class="project">
+    <article class="project lead">
       <h3>Meta Conversions API proxy server</h3>
       <p class="meta">Independent · in production on Railway</p>
       <p>Server-side tracking infrastructure for a Shopify store: a Node/TypeScript proxy that receives store events and forwards them to Meta&rsquo;s Conversions API reliably, so signal quality doesn&rsquo;t depend on the browser.</p>
+      <div class="flow" aria-label="How the proxy moves events from store to Meta">
+        <div class="node">
+          <p class="n-label">Store</p>
+          <p class="n-title">Store events</p>
+          <p class="n-sub">Shopify or WooCommerce</p>
+        </div>
+        <span class="arrow" aria-hidden="true"><span>&rarr;</span></span>
+        <div class="node hot">
+          <p class="n-label">Proxy</p>
+          <p class="n-title">CAPI proxy</p>
+          <p class="n-sub">batch &middot; hash PII &middot; retry &middot; circuit breaker</p>
+        </div>
+        <span class="arrow" aria-hidden="true"><span>&rarr;</span></span>
+        <div class="node">
+          <p class="n-label">Meta</p>
+          <p class="n-title">Conversions API</p>
+          <p class="n-sub">server-side, deduplicated</p>
+        </div>
+      </div>
+      <div class="log" aria-label="What the proxy does with each event">
+        <p>received &rarr; batched &rarr; hashed &rarr; forwarded</p>
+        <p>meta outage &rarr; retry with backoff, nothing dropped</p>
+        <p>duplicate event &rarr; dropped before it inflates results</p>
+      </div>
       <ul>
         <li>Multi-pixel batching — events routed and batched across multiple pixels</li>
         <li>Retries with backoff and circuit breakers, so a Meta-side outage doesn&rsquo;t lose events</li>
@@ -247,7 +316,7 @@
         </ul>
       </div>
     </div>
-    <p style="margin-top:18px">That combination is the differentiator: I can build the pipeline that measures the funnel <em>and</em> read what it says well enough to brief the next creative test.</p>
+    <p style="margin-top:16px">That combination is the differentiator: I can build the pipeline that measures the funnel and read what it says well enough to brief the next creative test.</p>
   </section>
 
   <section id="stack">
@@ -290,12 +359,12 @@
 
   <footer id="contact">
     <div class="foot-box">
-      <h2>Let&rsquo;s talk</h2>
+      <h2>Contact</h2>
       <p class="muted">Based in Tel Aviv, working worldwide remote. Best first step is an email — I read everything.</p>
       <div class="foot-links">
-        <a href="mailto:robwaynegordon@gmail.com">robwaynegordon@gmail.com</a>
-        <a href="https://www.linkedin.com/in/robert-wayne-gordon-jr" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/robwayne" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary" href="mailto:robwaynegordon@gmail.com">robwaynegordon@gmail.com</a>
+        <a class="btn btn-secondary" href="https://www.linkedin.com/in/robert-wayne-gordon-jr" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-secondary" href="https://github.com/robwayne" target="_blank" rel="noopener">GitHub</a>
       </div>
       <p class="fine">Robert Gordon · Full-Stack &amp; Growth Engineer · Tel Aviv, Israel</p>
     </div>
