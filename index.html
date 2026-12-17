@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Robert Gordon — full-stack and growth engineer. GM Self Driving Division, Meta Conversions API infrastructure for Shopify and WooCommerce, Next.js/Supabase apps." />
+<link rel="icon" href="data:," />
+<title>Robert Gordon — Full-Stack &amp; Growth Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f7f5; --surface:#ffffff; --ink:#16181d; --muted:#5b6068; --faint:#8a8f98;
+    --line:#e3e3de; --accent:#b91c1c; --accent-ink:#991b1b; --accent-soft:#fdf0f0;
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#101114; --surface:#17191e; --ink:#f2f2ef; --muted:#a7abb3; --faint:#7c818a;
+      --line:#2a2d33; --accent:#f87171; --accent-ink:#fca5a5; --accent-soft:#2a1a1a;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  a{color:var(--accent-ink); text-decoration-color:color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset:3px}
+  a:hover{text-decoration-color:var(--accent)}
+  .wrap{max-width:920px; margin:0 auto; padding:0 22px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+  nav{
+    position:sticky; top:0; z-index:10;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex; align-items:center; gap:2px 6px; flex-wrap:wrap; padding-top:6px; padding-bottom:6px}
+  nav a{
+    color:var(--muted); text-decoration:none; font-size:13.5px; font-weight:600;
+    padding:8px 10px; border-radius:999px; white-space:nowrap; min-height:36px;
+    display:inline-flex; align-items:center;
+  }
+  nav a:hover{color:var(--ink); background:var(--surface)}
+  nav .brand{color:var(--ink); font-weight:800; letter-spacing:-.01em; padding-left:0}
+  nav .brand:hover{background:transparent}
+  @media (max-width:760px){ nav{position:static} section,footer{scroll-margin-top:12px} }
+
+  header{padding:64px 0 8px}
+  .role{font-size:15px; font-weight:700; color:var(--accent-ink); margin:0 0 10px}
+  h1{font-size:clamp(40px,8vw,68px); line-height:1.02; letter-spacing:-.03em; font-weight:800; margin:0 0 18px}
+  .lede{font-size:clamp(18px,2.6vw,21px); line-height:1.55; color:var(--muted); max-width:44em; margin:0 0 26px}
+  .lede strong{color:var(--ink); font-weight:700}
+  .contact-line{display:flex; flex-wrap:wrap; gap:8px 22px; font-size:15px; color:var(--muted); margin-bottom:40px}
+  .contact-line a{font-weight:600; padding:4px 0; min-height:32px; display:inline-flex; align-items:center}
+  .stats{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line);
+    border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; margin-bottom:8px;
+  }
+  .stat{background:var(--surface); padding:20px 22px}
+  .stat b{display:block; font-size:26px; letter-spacing:-.02em; line-height:1.15}
+  .stat span{font-size:14px; color:var(--muted); line-height:1.45; display:block; margin-top:4px}
+  @media (max-width:640px){ .stats{grid-template-columns:1fr} .stat{padding:16px 20px} header{padding-top:40px} }
+
+  section{padding:52px 0 6px; scroll-margin-top:64px}
+  .sec-head{display:flex; align-items:baseline; gap:14px; border-top:2px solid var(--ink); padding-top:18px; margin-bottom:22px; flex-wrap:wrap}
+  .sec-num{font-family:"IBM Plex Mono",monospace; font-size:13px; color:var(--accent-ink); font-weight:500}
+  h2{font-size:clamp(25px,4.5vw,34px); letter-spacing:-.02em; line-height:1.15; margin:0; font-weight:800}
+  p{margin:0 0 14px; max-width:46em}
+  .muted{color:var(--muted)}
+  ul{margin:0 0 16px; padding-left:1.15em; max-width:46em}
+  li{margin-bottom:8px}
+  li::marker{color:var(--accent)}
+
+  .project{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:24px 26px; margin-bottom:14px;
+  }
+  .project h3{font-size:20px; letter-spacing:-.01em; margin:0 0 4px; font-weight:700}
+  .project .meta{font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--accent-ink); margin:0 0 12px}
+  .project p{font-size:16px; margin-bottom:10px}
+  .project ul{font-size:15.5px; margin-bottom:4px}
+  .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:14px}
+  .tag{
+    font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--muted);
+    border:1px solid var(--line); border-radius:999px; padding:4px 10px; background:var(--bg);
+  }
+
+  .sample{
+    display:block; text-decoration:none; color:var(--ink);
+    background:var(--accent-soft); border:1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+    border-radius:var(--radius); padding:24px 26px; margin-top:22px;
+  }
+  .sample h3{margin:0 0 6px; font-size:19px; letter-spacing:-.01em}
+  .sample p{margin:0; font-size:15.5px; color:var(--muted)}
+  .sample .go{color:var(--accent-ink); font-weight:700; white-space:nowrap}
+
+  .angle{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  @media (max-width:700px){ .angle{grid-template-columns:1fr} }
+  .angle .card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px}
+  .angle h3{margin:0 0 10px; font-size:17px; letter-spacing:-.01em}
+  .angle ul{font-size:15.5px; margin-bottom:0}
+
+  .stack-group{margin-bottom:20px}
+  .stack-group h3{margin:0 0 10px; font-size:15px; font-weight:700; color:var(--muted)}
+  .chips{display:flex; flex-wrap:wrap; gap:6px}
+  .chip{
+    font-size:14px; font-weight:600; background:var(--surface);
+    border:1px solid var(--line); border-radius:999px; padding:6px 13px;
+  }
+
+  .timeline{list-style:none; padding:0; margin:0; max-width:none}
+  .timeline li{display:flex; gap:18px; padding:16px 0; margin:0; border-bottom:1px solid var(--line); align-items:baseline; flex-wrap:wrap}
+  .timeline li:last-child{border-bottom:none}
+  .timeline .when{font-family:"IBM Plex Mono",monospace; font-size:13px; color:var(--faint); flex:0 0 150px}
+  .timeline .what{flex:1 1 280px; font-size:16px}
+  .timeline .what b{font-weight:700}
+  .timeline .what span{color:var(--muted)}
+  @media (max-width:640px){ .timeline .when{flex-basis:100%} }
+
+  footer{padding:56px 0 64px; scroll-margin-top:64px}
+  .foot-box{border-top:2px solid var(--ink); padding-top:26px}
+  .foot-box h2{margin-bottom:12px}
+  .foot-links{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px}
+  .foot-links a{
+    display:inline-flex; align-items:center; min-height:44px; padding:10px 18px;
+    border:1px solid var(--line); border-radius:999px; background:var(--surface);
+    color:var(--ink); text-decoration:none; font-weight:700; font-size:15px;
+  }
+  .foot-links a:hover{border-color:var(--accent); color:var(--accent-ink)}
+  .fine{font-size:13.5px; color:var(--faint); margin-top:28px}
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top">Robert Gordon</a>
+    <a href="#projects">Projects</a>
+    <a href="#growth">Growth engineering</a>
+    <a href="#stack">Stack</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="wrap" id="top">
+  <header>
+    <p class="role">Full-Stack &amp; Growth Engineer · Tel Aviv — worldwide remote</p>
+    <h1>Robert Gordon</h1>
+    <p class="lede">Full-stack engineer who also works in performance marketing. Formerly at <strong>General Motors&rsquo; Self Driving Division</strong>; now building <strong>Meta Conversions API infrastructure</strong> for ecommerce stores and custom apps at AR Systems, alongside creative strategy work at Lucyd. I ship production TypeScript across the stack — and understand the ad platforms, tracking, and funnels the code serves.</p>
+    <div class="contact-line">
+      <a href="mailto:robwaynegordon@gmail.com">robwaynegordon@gmail.com</a>
+      <a href="https://www.linkedin.com/in/robert-wayne-gordon-jr" target="_blank" rel="noopener">linkedin.com/in/robert-wayne-gordon-jr</a>
+      <a href="https://github.com/robwayne" target="_blank" rel="noopener">github.com/robwayne</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>GM Self Driving</b><span>Full Stack Engineer, General Motors Self Driving Division, 2021–2024</span></div>
+      <div class="stat"><b>NYU</b><span>BS, Computer Science and Math, 2016–2021</span></div>
+      <div class="stat"><b>Meta CAPI</b><span>Conversions API infrastructure in production for Shopify &amp; WooCommerce stores</span></div>
+    </div>
+  </header>
+
+  <section id="projects">
+    <div class="sec-head"><span class="sec-num">01</span><h2>Selected projects</h2></div>
+
+    <article class="project">
+      <h3>Meta Conversions API proxy server</h3>
+      <p class="meta">Independent · in production on Railway</p>
+      <p>Server-side tracking infrastructure for a Shopify store: a Node/TypeScript proxy that receives store events and forwards them to Meta&rsquo;s Conversions API reliably, so signal quality doesn&rsquo;t depend on the browser.</p>
+      <ul>
+        <li>Multi-pixel batching — events routed and batched across multiple pixels</li>
+        <li>Retries with backoff and circuit breakers, so a Meta-side outage doesn&rsquo;t lose events</li>
+        <li>PII hashing before anything leaves the server</li>
+        <li>Deployed and running on Railway</li>
+      </ul>
+      <div class="tags"><span class="tag">Node</span><span class="tag">TypeScript</span><span class="tag">Shopify</span><span class="tag">Meta CAPI</span><span class="tag">Railway</span></div>
+    </article>
+
+    <article class="project">
+      <h3>WooCommerce Conversions API plugin</h3>
+      <p class="meta">Independent · client work</p>
+      <p>A WordPress plugin that sends WooCommerce store events to Meta&rsquo;s Conversions API server-side, built for a separate client store. Same goal as the Shopify proxy — dependable event signal — packaged for the WordPress ecosystem.</p>
+      <div class="tags"><span class="tag">WordPress</span><span class="tag">WooCommerce</span><span class="tag">Meta CAPI</span></div>
+    </article>
+
+    <article class="project">
+      <h3>Binventory</h3>
+      <p class="meta">AR Systems · cofounder</p>
+      <p>Inventory, sales, and staff management tool for pop-up stores, built at AR Systems — the studio I cofounded to build custom apps and automation for small businesses. Separate admin and employee apps, so owners and floor staff each get the interface their job needs. I own client work end to end, from scoping and pricing to build and handoff.</p>
+      <div class="tags"><span class="tag">Next.js</span><span class="tag">Supabase</span><span class="tag">TypeScript</span></div>
+    </article>
+
+    <article class="project">
+      <h3>React Native authentication app</h3>
+      <p class="meta">Independent</p>
+      <p>Mobile auth app built with Expo and Supabase, with React Navigation handling the signed-in / signed-out flow.</p>
+      <div class="tags"><span class="tag">React Native</span><span class="tag">Expo</span><span class="tag">Supabase</span></div>
+    </article>
+
+    <article class="project">
+      <h3>General Motors — Self Driving Division</h3>
+      <p class="meta">Full Stack Engineer · 2021 – August 2024</p>
+      <p>Internal tooling for autonomous vehicle development, across web, backend, and native code:</p>
+      <ul>
+        <li>Built the web app for flashing, configuring, and installing a custom low-level OS onto autonomous vehicle processors — speeding up in-house development by about 1.5x</li>
+        <li>Rewrote in C++ the interface that plays back in-vehicle sensor and visualization recordings from autonomous trips</li>
+        <li>Refactored server socket modules into secure NestJS HTTPS modules</li>
+        <li>Migrated legacy React components to TypeScript for better performance and maintainability</li>
+      </ul>
+      <div class="tags"><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">NestJS</span><span class="tag">C++</span></div>
+    </article>
+
+    <a class="sample" href="https://robwayne.github.io/billoadposts/" target="_blank" rel="noopener">
+      <h3>Interactive build sample <span class="go">↗</span></h3>
+      <p>A live, clickable build hosted on my GitHub Pages — open it to see shipped front-end work rather than screenshots. <span class="mono">robwayne.github.io/billoadposts</span></p>
+    </a>
+  </section>
+
+  <section id="growth">
+    <div class="sec-head"><span class="sec-num">02</span><h2>The growth-engineering angle</h2></div>
+    <p>Most tracking setups break quietly: events drop, duplicates inflate results, and nobody notices until spend decisions are made on bad data. My engineering work sits exactly there — and because I also write the ads, I know what the data is for.</p>
+    <div class="angle">
+      <div class="card">
+        <h3>Tracking infrastructure</h3>
+        <ul>
+          <li>Server-side event pipelines (Meta Conversions API) for Shopify and WooCommerce</li>
+          <li>Deduplication, retries with backoff, and circuit breakers so events arrive once — and arrive at all</li>
+          <li>EMQ-aware event design: the right parameters, hashed PII, and match keys Meta can actually use</li>
+          <li>Multi-pixel routing and batching for stores running more than one pixel</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>The creative side</h3>
+        <ul>
+          <li>Junior Creative Strategist at Lucyd since May 2026</li>
+          <li>UGC video briefs and static ad concepts for Meta and TikTok across 12 ecommerce wellness, cannabis, and hemp brands</li>
+          <li>Runs a weekly UGC pipeline — 6 new concepts a week, briefing through approval</li>
+          <li>Turns Meta performance data (hook rate, CTR, CPA, ROAS, hold rate) into new angles and iterations</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:18px">That combination is the differentiator: I can build the pipeline that measures the funnel <em>and</em> read what it says well enough to brief the next creative test.</p>
+  </section>
+
+  <section id="stack">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Stack</h2></div>
+    <div class="stack-group">
+      <h3>Languages</h3>
+      <div class="chips">
+        <span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">Python</span>
+        <span class="chip">Swift / SwiftUI</span><span class="chip">C++</span>
+      </div>
+    </div>
+    <div class="stack-group">
+      <h3>Frameworks &amp; runtime</h3>
+      <div class="chips">
+        <span class="chip">Node</span><span class="chip">NestJS</span><span class="chip">Express</span>
+        <span class="chip">React</span><span class="chip">React Native</span><span class="chip">Next.js</span>
+      </div>
+    </div>
+    <div class="stack-group">
+      <h3>Data &amp; platforms</h3>
+      <div class="chips">
+        <span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip">Firebase</span>
+        <span class="chip">Supabase</span><span class="chip">Docker</span><span class="chip">Git</span>
+        <span class="chip">Shopify</span><span class="chip">WooCommerce</span><span class="chip">Meta Conversions API</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Experience</h2></div>
+    <ul class="timeline">
+      <li><span class="when">Oct 2026 – present</span><span class="what"><b>AR Systems</b> — Cofounder. <span>Custom apps, automation, and business tools for small businesses; built Binventory (Next.js + Supabase).</span></span></li>
+      <li><span class="when">May 2026 – present</span><span class="what"><b>Lucyd</b> — Junior Creative Strategist. <span>UGC briefs and paid-social creative for 12 brands on Meta and TikTok.</span></span></li>
+      <li><span class="when">2021 – Aug 2024</span><span class="what"><b>General Motors, Self Driving Division</b> — Full Stack Engineer. <span>TypeScript, React, NestJS, C++.</span></span></li>
+      <li><span class="when">2019</span><span class="what"><b>VideoLAN (VLC)</b> — Mobile Software Engineer Intern. <span>Redesigned video settings and progress slider; fixed playback and aspect-ratio handling.</span></span></li>
+      <li><span class="when">2018</span><span class="what"><b>imagiLabs</b> — iOS Software Engineer Intern. <span>Shipped an iOS app front end and back end; Python interpreter API on AWS Lambda.</span></span></li>
+      <li><span class="when">2016 – 2021</span><span class="what"><b>New York University</b> — BS, Computer Science and Math.</span></li>
+    </ul>
+  </section>
+
+  <footer id="contact">
+    <div class="foot-box">
+      <h2>Let&rsquo;s talk</h2>
+      <p class="muted">Based in Tel Aviv, working worldwide remote. Best first step is an email — I read everything.</p>
+      <div class="foot-links">
+        <a href="mailto:robwaynegordon@gmail.com">robwaynegordon@gmail.com</a>
+        <a href="https://www.linkedin.com/in/robert-wayne-gordon-jr" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/robwayne" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <p class="fine">Robert Gordon · Full-Stack &amp; Growth Engineer · Tel Aviv, Israel</p>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>
